@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Student Dashboard</h2>
+
+<a href="/student/profile" class="btn btn-secondary mb-3">My Profile</a>
+
+<h4>Available Drives</h4>
+
+<table class="table table-bordered">
+<tr>
+    <th>Title</th>
+    <th>Deadline</th>
+    <th>Action</th>
+</tr>
+
+{% for d in drives %}
+<tr>
+    <td>{{ d.job_title }}</td>
+    <td>{{ d.deadline }}</td>
+    <td>
+        {% if d.id in applied_ids %}
+            <span class="badge bg-success">Applied</span>
+        {% else %}
+            <a href="/student/apply/{{ d.id }}" class="btn btn-sm btn-primary">Apply</a>
+        {% endif %}
+    </td>
+</tr>
+{% endfor %}
+</table>
+
+<h4>My Applications</h4>
+
+<table class="table table-striped">
+<tr>
+    <th>Drive ID</th>
+    <th>Status</th>
+</tr>
+
+{% for a in apps %}
+<tr>
+    <td>{{ a.drive_id }}</td>
+    <td>{{ a.status }}</td>
+</tr>
+{% endfor %}
+</table>
+
+{% endblock %}

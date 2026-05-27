@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Company Dashboard</h2>
+
+<a href="/company/create_drive" class="btn btn-primary mb-3">Create Drive</a>
+
+<table class="table table-bordered">
+<tr>
+    <th>Job Title</th>
+    <th>Status</th>
+    <th>Applicants</th>
+</tr>
+
+{% for d in drives %}
+<tr>
+    <td>{{ d.job_title }}</td>
+    <td>{{ d.status }}</td>
+    <td>
+        <a href="/company/applications/{{ d.id }}" class="btn btn-sm btn-dark">View</a>
+    </td>
+</tr>
+{% endfor %}
+</table>
+
+{% endblock %}

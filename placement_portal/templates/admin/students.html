@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="mb-4">Manage Students</h2>
+
+<form method="GET" action="/admin/search_student" class="mb-3">
+<div class="input-group">
+    <input name="q" class="form-control" placeholder="Search student by name">
+    <button class="btn btn-dark">Search</button>
+</div>
+</form>
+
+<table class="table table-bordered">
+<tr>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Status</th>
+    <th>Action</th>
+</tr>
+
+{% for s in students %}
+<tr>
+    <td>{{ s.name }}</td>
+    <td>{{ s.email }}</td>
+    <td>
+        {% if s.blacklisted %}
+            <span class="badge bg-danger">Blacklisted</span>
+        {% else %}
+            <span class="badge bg-success">Active</span>
+        {% endif %}
+    </td>
+    <td>
+        {% if not s.blacklisted %}
+            <a href="/admin/blacklist/{{ s.id }}" class="btn btn-danger btn-sm">
+                Blacklist
+            </a>
+        {% endif %}
+    </td>
+</tr>
+{% endfor %}
+</table>
+
+<a href="/admin" class="btn btn-secondary">Back</a>
+
+{% endblock %}

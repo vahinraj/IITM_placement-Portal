@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="mb-4">Manage Companies</h2>
+
+<h4>Pending Approval</h4>
+
+<table class="table table-bordered">
+<tr>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Action</th>
+</tr>
+
+{% for c in pending %}
+<tr>
+    <td>{{ c.name }}</td>
+    <td>{{ c.email }}</td>
+    <td>
+        <a href="/admin/approve_company/{{ c.id }}" class="btn btn-success btn-sm">
+            Approve
+        </a>
+    </td>
+</tr>
+{% endfor %}
+</table>
+
+<hr>
+
+<h4>Approved Companies</h4>
+
+<table class="table table-striped">
+<tr>
+    <th>Name</th>
+    <th>Email</th>
+</tr>
+
+{% for c in approved %}
+<tr>
+    <td>{{ c.name }}</td>
+    <td>{{ c.email }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<a href="/admin" class="btn btn-secondary">Back</a>
+
+{% endblock %}

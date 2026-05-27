@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="mb-4">Applications</h2>
+
+<table class="table table-bordered">
+<tr>
+    <th>Student ID</th>
+    <th>Status</th>
+    <th>Actions</th>
+</tr>
+
+{% for a in apps %}
+<tr>
+    <td>{{ a.student_id }}</td>
+    <td>{{ a.status }}</td>
+    <td>
+        <a href="/company/update/{{ a.id }}/shortlisted" class="btn btn-success btn-sm">
+            Shortlist
+        </a>
+        <a href="/company/update/{{ a.id }}/rejected" class="btn btn-danger btn-sm">
+            Reject
+        </a>
+    </td>
+</tr>
+{% endfor %}
+</table>
+
+<a href="/company" class="btn btn-secondary">Back</a>
+
+{% endblock %}

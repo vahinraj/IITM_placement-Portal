@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="mb-4">Admin Dashboard</h2>
+
+<div class="row">
+
+    <div class="col-md-3">
+        <div class="card bg-primary text-white mb-3">
+            <div class="card-body">
+                <h5>Total Students</h5>
+                <h3>{{ students }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card bg-success text-white mb-3">
+            <div class="card-body">
+                <h5>Total Companies</h5>
+                <h3>{{ companies }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card bg-warning text-dark mb-3">
+            <div class="card-body">
+                <h5>Total Drives</h5>
+                <h3>{{ drives }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card bg-danger text-white mb-3">
+            <div class="card-body">
+                <h5>Total Applications</h5>
+                <h3>{{ apps }}</h3>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<hr>
+
+<a href="/admin/companies" class="btn btn-outline-dark">Manage Companies</a>
+<a href="/admin/drives" class="btn btn-outline-dark">Manage Drives</a>
+<a href="/admin/students" class="btn btn-outline-dark">Manage Students</a>
+
+{% endblock %}

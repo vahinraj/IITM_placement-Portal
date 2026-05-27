@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="mb-4">Manage Placement Drives</h2>
+
+<h4>Pending Drives</h4>
+
+<table class="table table-bordered">
+<tr>
+    <th>Job Title</th>
+    <th>Company ID</th>
+    <th>Action</th>
+</tr>
+
+{% for d in pending %}
+<tr>
+    <td>{{ d.job_title }}</td>
+    <td>{{ d.company_id }}</td>
+    <td>
+        <a href="/admin/approve_drive/{{ d.id }}" class="btn btn-success btn-sm">
+            Approve
+        </a>
+    </td>
+</tr>
+{% endfor %}
+</table>
+
+<hr>
+
+<h4>Approved Drives</h4>
+
+<table class="table table-striped">
+<tr>
+    <th>Job Title</th>
+    <th>Status</th>
+</tr>
+
+{% for d in approved %}
+<tr>
+    <td>{{ d.job_title }}</td>
+    <td><span class="badge bg-success">Approved</span></td>
+</tr>
+{% endfor %}
+</table>
+
+<a href="/admin" class="btn btn-secondary">Back</a>
+
+{% endblock %}
